@@ -1,0 +1,114 @@
+[
+  {
+    "timestamp": "2026-03-04T21:02:53.540085",
+    "field": "company_name",
+    "value": "Ben's Electric Solutions",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "We are Ben's Electric Solutions,"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.543071",
+    "field": "business_type",
+    "value": "electrical",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.ELECTRICAL: 'electrical'>: 7}"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.546085",
+    "field": "chat_contact_email",
+    "value": "ben@benselectric.com",
+    "confidence": "confirmed",
+    "source": "chat_data",
+    "context": "11:18:43\tFrom BP : ben@benselectric.com"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.546085",
+    "field": "chat_contact_name",
+    "value": "Ben Thompson",
+    "confidence": "confirmed",
+    "source": "chat_data",
+    "context": "11:21:24\tFrom BP : Ben Thompson"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.546085",
+    "field": "chat_contact_phone",
+    "value": "303-555-9999",
+    "confidence": "confirmed",
+    "source": "chat_data",
+    "context": "11:21:41\tFrom BP : 303-555-9999"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.547084",
+    "field": "contact_phone",
+    "value": "303-555-0147",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.549085",
+    "field": "timezone",
+    "value": "US/Mountain",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'mountain'"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.551075",
+    "field": "business_hours",
+    "value": "7:00 AM-5:00 PM",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "business hours?\n\nben: monday through friday, 7 am to 5 pm"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.556194",
+    "field": "emergency_definitions",
+    "value": "5 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.560237",
+    "field": "routing_rule_emergency",
+    "value": "s go to our dispatch line at 303-555-0147",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergencies?\n\nben: emergency calls go to our dispatch line at 303-555-0147"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.560237",
+    "field": "routing_rule_emergency",
+    "value": "s are transferred immediately",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls are transferred immediately"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.562248",
+    "field": "routing_rule_emergency",
+    "value": "our dispatch line at 303-555-0147",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls go to our dispatch line at 303-555-0147"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.564249",
+    "field": "routing_rule_general",
+    "value": "s go to our dispatch line at 303-555-0147",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "after hours emergencies?\n\nben: emergency calls go to our dispatch line at 303-555-0147"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.569236",
+    "field": "special_instruction",
+    "value": "make sure emergency calls are transferred immediately",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

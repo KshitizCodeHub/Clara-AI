@@ -1,0 +1,135 @@
+{
+  "account_id": "case_3",
+  "company_name": "Summit HVAC Services",
+  "business_type": "facility_maintenance",
+  "industry_description": null,
+  "contacts": [
+    {
+      "name": null,
+      "role": null,
+      "phone": "480-555-0123",
+      "email": null,
+      "is_primary": true,
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "480-555-0124",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    }
+  ],
+  "business_hours": {
+    "timezone": "US/Arizona",
+    "monday": null,
+    "tuesday": null,
+    "wednesday": null,
+    "thursday": null,
+    "friday": null,
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "leak",
+        "no heat",
+        "gas leak",
+        "carbon monoxide"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: leak",
+        "Caller reports: no heat",
+        "Caller reports: gas leak",
+        "Caller reports: carbon monoxide"
+      ],
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "63f5ca88",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: our dispatch line at 480-555-0123",
+      "transfer_number": "480-555-0123",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "def68c10",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 480-555-0123",
+      "transfer_number": "480-555-0123",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "7318bba1",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 480-555-0124",
+      "transfer_number": "480-555-0124",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "integrations": [
+    {
+      "platform": "Jobber",
+      "enabled": true,
+      "create_jobs": true,
+      "constraints": [],
+      "api_details": {},
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "transfer_config": null,
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "always emergency",
+    "also do maintenance contracts and new installations",
+    "also no heat in winter for certain facilities like hospitals and nursing homes",
+    "always ask callers if they have a maintenance contract with us",
+    "also fails, get all their info and tell them dispatch will call within 20 minutes"
+  ],
+  "services_offered": [
+    "installation",
+    "service",
+    "install",
+    "maintenance"
+  ],
+  "questions_or_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding"
+  ],
+  "assumptions_made": [
+    "Business hours were assumed from partial information"
+  ],
+  "created_at": "2026-03-04T18:07:32.516843",
+  "updated_at": "2026-03-04T18:07:35.425359",
+  "data_sources": [
+    "demo_call",
+    "onboarding_call"
+  ]
+}

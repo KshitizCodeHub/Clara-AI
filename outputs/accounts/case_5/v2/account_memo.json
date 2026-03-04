@@ -1,0 +1,175 @@
+{
+  "account_id": "case_5",
+  "company_name": "Coastal Facility Maintenance",
+  "business_type": "facility_maintenance",
+  "industry_description": null,
+  "contacts": [
+    {
+      "name": "Sandra",
+      "role": null,
+      "phone": null,
+      "email": null,
+      "is_primary": true,
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": "Miami",
+      "role": null,
+      "phone": null,
+      "email": null,
+      "is_primary": false,
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "305-555-0188",
+      "email": null,
+      "is_primary": true,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "305-555-0189",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "305-555-0100",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "305-555-0101",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    }
+  ],
+  "business_hours": {
+    "timezone": "US/Eastern",
+    "monday": null,
+    "tuesday": "Closed",
+    "wednesday": "Closed",
+    "thursday": "Closed",
+    "friday": "Closed",
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "leak",
+        "flooding",
+        "gas leak"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: leak",
+        "Caller reports: flooding",
+        "Caller reports: gas leak"
+      ],
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "60d2770e",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: the on-call manager line at 305-555-0188",
+      "transfer_number": "305-555-0188",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "4c5ac3f4",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 305-555-0188",
+      "transfer_number": "305-555-0188",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "8fa5314c",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 305-555-0189",
+      "transfer_number": "305-555-0189",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "644dab44",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 305-555-0100",
+      "transfer_number": "305-555-0100",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "integrations": [],
+  "transfer_config": {
+    "transfer_number": "305-555-0100",
+    "timeout_seconds": 30,
+    "max_retries": 2,
+    "fallback_action": "collect_message",
+    "fallback_message": null,
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "always ask which property and which unit or suite number",
+    "make sure every call includes the property name and unit number - that's our key identifier",
+    "always always always ask for the property name and unit number"
+  ],
+  "services_offered": [
+    "service",
+    "repair",
+    "maintenance"
+  ],
+  "questions_or_unknowns": [
+    "No third-party integrations mentioned - need to confirm during onboarding"
+  ],
+  "assumptions_made": [
+    "Business hours were assumed from partial information"
+  ],
+  "created_at": "2026-03-04T18:07:33.590472",
+  "updated_at": "2026-03-04T18:07:36.640871",
+  "data_sources": [
+    "demo_call",
+    "onboarding_call"
+  ]
+}

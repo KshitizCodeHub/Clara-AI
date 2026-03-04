@@ -1,0 +1,82 @@
+[
+  {
+    "timestamp": "2026-03-04T18:07:31.989823",
+    "field": "company_name",
+    "value": "Pacific Fire Protection",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "We are Pacific Fire Protection."
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.989823",
+    "field": "business_type",
+    "value": "sprinkler_alarm",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.FIRE_PROTECTION: 'fire_protection'>: 6, <BusinessType.SPRINKLER_ALARM: 'sprinkler_alarm'>: 11}"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.989823",
+    "field": "timezone",
+    "value": "US/Eastern",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'est'"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "emergency_definitions",
+    "value": "4 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "routing_rule_emergency",
+    "value": "s for sprinkler leaks or alarms going off, and people wanting quotes for new installations",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls for sprinkler leaks or alarms going off, and people wanting quotes for new installations"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "routing_rule_emergency",
+    "value": "s 24/7 though",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls 24/7 though"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "integration_constraint",
+    "value": "never create sprinkler jobs in servicetrade",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "address",
+    "value": "?\n\nClient: We're at 4500 Harbor Avenue SW, Seattle, WA 98116",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "address?\n\nClient: We're at 4500 Harbor Avenue SW, Seattle, WA 98116"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "special_instruction",
+    "value": "important - never create sprinkler jobs in servicetrade",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:31.990822",
+    "field": "special_instruction",
+    "value": "never create sprinkler jobs in servicetrade",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

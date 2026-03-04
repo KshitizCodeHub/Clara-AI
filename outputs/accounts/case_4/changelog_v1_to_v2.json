@@ -1,0 +1,91 @@
+{
+  "account_id": "case_4",
+  "from_version": "v1",
+  "to_version": "v2",
+  "generated_at": "2026-03-04T18:07:36.039933",
+  "summary": {
+    "total_changes": 5,
+    "fields_added": 0,
+    "fields_modified": 5,
+    "fields_removed": 0,
+    "unknowns_resolved": 2,
+    "new_unknowns": 0
+  },
+  "changes": [
+    {
+      "field_path": "company_name",
+      "old_value": "sprinkler leaks",
+      "new_value": "important",
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": "Updated from onboarding"
+    },
+    {
+      "field_path": "emergency_keywords",
+      "old_value": [
+        "leak",
+        "emergency",
+        "fire",
+        "tamper alarm",
+        "sprinkler leak",
+        "trouble signal"
+      ],
+      "new_value": [
+        "leak",
+        "emergency",
+        "fire",
+        "urgent",
+        "water flowing",
+        "tamper alarm",
+        "sprinkler leak",
+        "trouble signal"
+      ],
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": "Added: ['urgent', 'water flowing'], Removed: []"
+    },
+    {
+      "field_path": "transfer_numbers",
+      "old_value": {},
+      "new_value": {
+        "primary": "212-555-0100",
+        "emergency": "212-555-0160"
+      },
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": null
+    },
+    {
+      "field_path": "integration_constraints",
+      "old_value": [],
+      "new_value": [
+        "never create monitoring-only tickets in servicetrade - those go to our monitoring department separately",
+        "servicetrade rules?\n\nclient: create inspection and repair jobs in servicetrade"
+      ],
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": "Added: ['never create monitoring-only tickets in servicetrade - those go to our monitoring department separately', 'servicetrade rules?\\n\\nclient: create inspection and repair jobs in servicetrade']"
+    },
+    {
+      "field_path": "special_instructions",
+      "old_value": [
+        "also do backflow testing and fire watch services",
+        "also get calls from property managers about compliance issues"
+      ],
+      "new_value": [
+        "also do backflow testing and fire watch services",
+        "also get calls from property managers about compliance issues",
+        "never create monitoring-only tickets in servicetrade - those go to our monitoring department separately"
+      ],
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": null
+    }
+  ],
+  "resolved_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding",
+    "No contact information found in transcript"
+  ],
+  "new_unknowns": [],
+  "remaining_unknowns": []
+}

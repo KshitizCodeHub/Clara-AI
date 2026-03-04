@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-03-04T18:07:32.514852",
+    "field": "company_name",
+    "value": "Mike from Summit HVAC",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "This is Mike from Summit HVAC."
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.514852",
+    "field": "business_type",
+    "value": "hvac",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.HVAC: 'hvac'>: 6, <BusinessType.FACILITY_MAINTENANCE: 'facility_maintenance'>: 3}"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.514852",
+    "field": "contact_phone",
+    "value": "480-555-0123",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.514852",
+    "field": "timezone",
+    "value": "US/Arizona",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'arizona'"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.514852",
+    "field": "emergency_definitions",
+    "value": "4 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.515846",
+    "field": "routing_rule_emergency",
+    "value": "at 480-555-0123",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergencies go to our dispatch at 480-555-0123"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.516843",
+    "field": "special_instruction",
+    "value": "always emergency",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.516843",
+    "field": "special_instruction",
+    "value": "also do maintenance contracts and new installations",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:32.516843",
+    "field": "special_instruction",
+    "value": "also no heat in winter for certain facilities like hospitals and nursing homes",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

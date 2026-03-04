@@ -1,0 +1,102 @@
+{
+  "account_id": "case_2",
+  "company_name": "Pacific Fire Protection",
+  "business_type": "sprinkler_alarm",
+  "industry_description": null,
+  "contacts": [],
+  "business_hours": {
+    "timezone": "US/Eastern",
+    "monday": null,
+    "tuesday": null,
+    "wednesday": null,
+    "thursday": null,
+    "friday": null,
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "demo_call",
+    "confidence": "assumed"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "leak",
+        "fire",
+        "sprinkler leak"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: leak",
+        "Caller reports: fire",
+        "Caller reports: sprinkler leak"
+      ],
+      "source": "demo_call",
+      "confidence": "assumed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "bc5c8550",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s for sprinkler leaks or alarms going off, and people wanting quotes for new installations",
+      "transfer_number": null,
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "78f6607a",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s 24/7 though",
+      "transfer_number": null,
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    }
+  ],
+  "integrations": [
+    {
+      "platform": "Servicetrade",
+      "enabled": true,
+      "create_jobs": false,
+      "constraints": [
+        "never create sprinkler jobs in servicetrade"
+      ],
+      "api_details": {},
+      "source": "demo_call",
+      "confidence": "inferred"
+    }
+  ],
+  "transfer_config": null,
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "important - never create sprinkler jobs in servicetrade",
+    "never create sprinkler jobs in servicetrade"
+  ],
+  "services_offered": [
+    "installation",
+    "inspection",
+    "service",
+    "install"
+  ],
+  "questions_or_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding",
+    "No contact information found in transcript"
+  ],
+  "assumptions_made": [
+    "Business hours were assumed from partial information"
+  ],
+  "created_at": "2026-03-04T18:07:31.991816",
+  "updated_at": "2026-03-04T18:07:31.991816",
+  "data_sources": [
+    "demo_call"
+  ]
+}

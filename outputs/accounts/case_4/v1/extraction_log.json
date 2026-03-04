@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-03-04T18:07:33.054065",
+    "field": "company_name",
+    "value": "sprinkler leaks",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "for sprinkler leaks,"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.054065",
+    "field": "business_type",
+    "value": "sprinkler_alarm",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.FIRE_PROTECTION: 'fire_protection'>: 3, <BusinessType.SPRINKLER_ALARM: 'sprinkler_alarm'>: 16}"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "timezone",
+    "value": "US/Eastern",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'eastern'"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "emergency_definitions",
+    "value": "6 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "routing_rule_emergency",
+    "value": "s for sprinkler leaks, fire alarm trouble signals, tamper alarms",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls for sprinkler leaks, fire alarm trouble signals, tamper alarms"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "routing_rule_emergency",
+    "value": "immediately",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergencies?\n\nclient: sprinkler leaks go to our sprinkler dispatch immediately"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "routing_rule_emergency",
+    "value": "s 24/7",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls 24/7"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "special_instruction",
+    "value": "also do backflow testing and fire watch services",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.055184",
+    "field": "special_instruction",
+    "value": "also get calls from property managers about compliance issues",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

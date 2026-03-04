@@ -1,0 +1,202 @@
+{
+  "id": "2001",
+  "name": "Clara AI - Full Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [80, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// === DEMO TRANSCRIPT (Pipeline A input) ===\nconst transcript = `Demo call with Ben's Electric Solutions. Ben Thompson speaking.\n\nBen: We are Ben's Electric Solutions, based in Denver, Colorado. We handle residential and commercial electrical work - installations, service calls, repairs, and upgrades.\n\nDemo Host: What are your business hours?\n\nBen: Monday through Friday, 7 AM to 5 PM Mountain time. We're closed weekends.\n\nDemo Host: What counts as an emergency?\n\nBen: Electrical fires, carbon monoxide detector issues, complete power outages, sparking outlets. Those need immediate response.\n\nDemo Host: After hours emergencies?\n\nBen: Emergency calls go to our dispatch line at 303-555-0147. Non-emergency can leave a voicemail.\n\nDemo Host: Any software integrations?\n\nBen: We use ServiceTitan for scheduling. Make sure emergency calls are transferred immediately.`;\n\nconst chat_data = `11:18:43\\tFrom BP : ben@benselectric.com\\n11:21:24\\tFrom BP : Ben Thompson\\n11:21:41\\tFrom BP : 303-555-9999`;\n\nconst resp = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'http://127.0.0.1:8000/api/pipeline/demo',\n  body: {\n    transcript: transcript,\n    chat_data: chat_data,\n    account_id: 'case_1'\n  },\n  json: true,\n  timeout: 60000,\n});\n\nreturn [{ json: resp }];"
+      },
+      "id": "run-pipeline-a",
+      "name": "Run Pipeline A (Demo)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [320, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "success"
+            }
+          ]
+        }
+      },
+      "id": "check-a",
+      "name": "Pipeline A OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [560, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// === ONBOARDING TRANSCRIPT (Pipeline B input) ===\nconst transcript = `Onboarding call with Ben's Electric Solutions. Ben Thompson speaking.\n\nOnboarding Rep: Let's confirm your business details. Company name?\n\nBen: Ben's Electric Solutions\n\nOnboarding Rep: Business hours?\n\nBen: Monday through Friday, 7 AM to 6 PM Mountain time. Actually we changed it to 6 PM recently. And we now also work Saturdays 8 AM to 2 PM.\n\nOnboarding Rep: Emergency situations?\n\nBen: Same as before - electrical fires, carbon monoxide, power outages, sparking outlets. But also add exposed wiring and electrical burning smells.\n\nOnboarding Rep: After hours protocol?\n\nBen: Emergency calls still go to 303-555-0147 for dispatch. But we added a new main office number: 303-555-0100. Non-emergency goes to voicemail at the main number.\n\nOnboarding Rep: Integrations?\n\nBen: Still ServiceTitan. We also now use QuickBooks for billing. Transfer emergency calls immediately, and have the AI collect the caller name, address, and issue description before transferring non-emergency calls.`;\n\nconst chat_data = `10:05:12\\tFrom BP : ben@benselectric.com\\n10:06:30\\tFrom BP : Ben Thompson`;\n\nconst resp = await this.helpers.httpRequest({\n  method: 'POST',\n  url: 'http://127.0.0.1:8000/api/pipeline/onboarding',\n  body: {\n    transcript: transcript,\n    account_id: 'case_1',\n    chat_data: chat_data\n  },\n  json: true,\n  timeout: 60000,\n});\n\nreturn [{ json: resp }];"
+      },
+      "id": "run-pipeline-b",
+      "name": "Run Pipeline B (Onboarding)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [800, 260]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "value2": "success"
+            }
+          ]
+        }
+      },
+      "id": "check-b",
+      "name": "Pipeline B OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1040, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const account_id = 'case_1';\n\n// Fetch changelog\nconst changelog = await this.helpers.httpRequest({\n  method: 'GET',\n  url: `http://127.0.0.1:8000/api/accounts/${account_id}/changelog`,\n  json: true,\n});\n\n// Fetch dashboard\nconst dashboard = await this.helpers.httpRequest({\n  method: 'GET',\n  url: 'http://127.0.0.1:8000/api/dashboard',\n  json: true,\n});\n\nreturn [{ json: {\n  status: 'Pipeline Complete!',\n  account_id: account_id,\n  total_accounts: dashboard.total_accounts,\n  changelog_entries: changelog.changes ? changelog.changes.length : 0,\n  message: `Full pipeline done. ${dashboard.total_accounts} account(s) processed. v1 -> v2 with ${changelog.changes ? changelog.changes.length : 0} field changes.`\n}}];"
+      },
+      "id": "get-results",
+      "name": "Get Results & Changelog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1280, 220]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "error"
+            },
+            {
+              "name": "message",
+              "value": "Pipeline A failed - check backend logs"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "error-a",
+      "name": "Pipeline A Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [800, 420]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "error"
+            },
+            {
+              "name": "message",
+              "value": "Pipeline B failed - check backend logs"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "error-b",
+      "name": "Pipeline B Error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [1280, 380]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Run Pipeline A (Demo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Pipeline A (Demo)": {
+      "main": [
+        [
+          {
+            "node": "Pipeline A OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline A OK?": {
+      "main": [
+        [
+          {
+            "node": "Run Pipeline B (Onboarding)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pipeline A Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Pipeline B (Onboarding)": {
+      "main": [
+        [
+          {
+            "node": "Pipeline B OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline B OK?": {
+      "main": [
+        [
+          {
+            "node": "Get Results & Changelog",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pipeline B Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "Clara AI",
+      "id": "1"
+    }
+  ]
+}

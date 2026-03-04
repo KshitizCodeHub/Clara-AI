@@ -1,0 +1,162 @@
+{
+  "account_id": "case_1",
+  "company_name": "dispatch",
+  "business_type": "electrical",
+  "industry_description": null,
+  "contacts": [
+    {
+      "name": "Ben Thompson",
+      "role": null,
+      "phone": "303-555-9999",
+      "email": "ben@benselectric.com",
+      "is_primary": true,
+      "source": "demo_call",
+      "confidence": "confirmed"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "303-555-0147",
+      "email": null,
+      "is_primary": false,
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "303-555-0100",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    }
+  ],
+  "business_hours": {
+    "timezone": "US/Mountain",
+    "monday": "7:00 AM - 6:00 PM",
+    "tuesday": "7:00 AM - 6:00 PM",
+    "wednesday": "7:00 AM - 6:00 PM",
+    "thursday": "7:00 AM - 6:00 PM",
+    "friday": "7:00 AM - 6:00 PM",
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "fire",
+        "power outage",
+        "electrical fire",
+        "carbon monoxide"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: fire",
+        "Caller reports: power outage",
+        "Caller reports: electrical fire",
+        "Caller reports: carbon monoxide"
+      ],
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "73ec97fe",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s still go to 303-555-0147 for dispatch",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "989efc17",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s immediately, and have the ai collect the caller name, address, and issue description before transferring non-emergency calls",
+      "transfer_number": null,
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "899b3504",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 303-555-0147",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "93edeb60",
+      "condition": "After-hours call",
+      "action": "Route to: s still go to 303-555-0147 for dispatch",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Collect message and confirm follow-up during business hours",
+      "priority": 50,
+      "applies_during": "after_hours",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "integrations": [
+    {
+      "platform": "Servicetitan",
+      "enabled": true,
+      "create_jobs": true,
+      "constraints": [],
+      "api_details": {},
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "platform": "Quickbooks",
+      "enabled": true,
+      "create_jobs": true,
+      "constraints": [],
+      "api_details": {},
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "transfer_config": null,
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "make sure emergency calls are transferred immediately",
+    "also work saturdays 8 am to 2 pm",
+    "also add exposed wiring and electrical burning smells",
+    "also now use quickbooks for billing"
+  ],
+  "services_offered": [
+    "install",
+    "repair",
+    "installation",
+    "service",
+    "upgrade"
+  ],
+  "questions_or_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding"
+  ],
+  "assumptions_made": [],
+  "created_at": "2026-03-04T21:02:53.578803",
+  "updated_at": "2026-03-04T21:02:53.839474",
+  "data_sources": [
+    "demo_call",
+    "onboarding_call"
+  ]
+}

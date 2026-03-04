@@ -1,0 +1,122 @@
+[
+  {
+    "timestamp": "2026-03-04T21:02:53.833853",
+    "field": "company_name",
+    "value": "dispatch",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "for dispatch."
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.834854",
+    "field": "business_type",
+    "value": "electrical",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.ELECTRICAL: 'electrical'>: 8}"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.834854",
+    "field": "chat_contact_email",
+    "value": "ben@benselectric.com",
+    "confidence": "confirmed",
+    "source": "chat_data",
+    "context": "10:05:12\tFrom BP : ben@benselectric.com"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.834854",
+    "field": "chat_contact_name",
+    "value": "Ben Thompson",
+    "confidence": "confirmed",
+    "source": "chat_data",
+    "context": "10:06:30\tFrom BP : Ben Thompson"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.834854",
+    "field": "contact_phone",
+    "value": "303-555-0147",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.834854",
+    "field": "contact_phone",
+    "value": "303-555-0100",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "timezone",
+    "value": "US/Mountain",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'mountain'"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "business_hours",
+    "value": "7:00 AM-6:00 PM",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "business hours?\n\nben: monday through friday, 7 am to 6 pm"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "emergency_definitions",
+    "value": "5 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "routing_rule_emergency",
+    "value": "s still go to 303-555-0147 for dispatch",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls still go to 303-555-0147 for dispatch"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "routing_rule_emergency",
+    "value": "s immediately, and have the ai collect the caller name, address, and issue description before transferring non-emergency calls",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls immediately, and have the ai collect the caller name, address, and issue description before transferring non-emergency calls"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.835407",
+    "field": "routing_rule_general",
+    "value": "s still go to 303-555-0147 for dispatch",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "after hours protocol?\n\nben: emergency calls still go to 303-555-0147 for dispatch"
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.837485",
+    "field": "special_instruction",
+    "value": "also work saturdays 8 am to 2 pm",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.837485",
+    "field": "special_instruction",
+    "value": "also add exposed wiring and electrical burning smells",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T21:02:53.837485",
+    "field": "special_instruction",
+    "value": "also now use quickbooks for billing",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

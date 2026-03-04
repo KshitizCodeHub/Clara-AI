@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-03-04T18:07:35.423358",
+    "field": "company_name",
+    "value": "Summit HVAC Services",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "for Summit HVAC Services."
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "business_type",
+    "value": "facility_maintenance",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.SPRINKLER_ALARM: 'sprinkler_alarm'>: 1, <BusinessType.HVAC: 'hvac'>: 1, <BusinessType.FACILITY_MAINTENANCE: 'facility_maintenance'>: 5}"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "contact_phone",
+    "value": "480-555-0123",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "contact_phone",
+    "value": "480-555-0124",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "timezone",
+    "value": "US/Arizona",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'arizona'"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "emergency_definitions",
+    "value": "5 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.424358",
+    "field": "routing_rule_emergency",
+    "value": "our dispatch line at 480-555-0123",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency routing?\n\nmike: call our dispatch line at 480-555-0123"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.425359",
+    "field": "special_instruction",
+    "value": "always ask callers if they have a maintenance contract with us",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:35.425359",
+    "field": "special_instruction",
+    "value": "also fails, get all their info and tell them dispatch will call within 20 minutes",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

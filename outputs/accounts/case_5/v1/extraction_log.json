@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-03-04T18:07:33.589476",
+    "field": "company_name",
+    "value": "now",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "for now,"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.589476",
+    "field": "business_type",
+    "value": "facility_maintenance",
+    "confidence": "confirmed",
+    "source": "transcript",
+    "context": "scores: {<BusinessType.ELECTRICAL: 'electrical'>: 6, <BusinessType.FACILITY_MAINTENANCE: 'facility_maintenance'>: 8, <BusinessType.PLUMBING: 'plumbing'>: 2}"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.589476",
+    "field": "contact_name",
+    "value": "Sandra",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "I'm Sandra"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.589476",
+    "field": "contact_name",
+    "value": "Miami",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "this is Miami"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.589476",
+    "field": "timezone",
+    "value": "US/Eastern",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "found 'eastern'"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.590472",
+    "field": "emergency_definitions",
+    "value": "4 keywords, 0 examples",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.590472",
+    "field": "routing_rule_emergency",
+    "value": "s should go to the on-call number",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls should go to the on-call number"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.590472",
+    "field": "routing_rule_emergency",
+    "value": "go to the on-call number",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": "emergency calls should go to the on-call number"
+  },
+  {
+    "timestamp": "2026-03-04T18:07:33.590472",
+    "field": "special_instruction",
+    "value": "always ask which property and which unit or suite number",
+    "confidence": "inferred",
+    "source": "transcript",
+    "context": ""
+  }
+]

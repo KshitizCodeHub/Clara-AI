@@ -1,0 +1,151 @@
+{
+  "account_id": "case_1",
+  "company_name": "Ben's Electric Solutions",
+  "business_type": "electrical",
+  "industry_description": null,
+  "contacts": [
+    {
+      "name": "Ben Thompson",
+      "role": null,
+      "phone": "303-555-9999",
+      "email": "ben@benselectric.com",
+      "is_primary": true,
+      "source": "demo_call",
+      "confidence": "confirmed"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "303-555-0147",
+      "email": null,
+      "is_primary": false,
+      "source": "demo_call",
+      "confidence": "inferred"
+    }
+  ],
+  "business_hours": {
+    "timezone": "US/Mountain",
+    "monday": "7:00 AM - 5:00 PM",
+    "tuesday": "7:00 AM - 5:00 PM",
+    "wednesday": "7:00 AM - 5:00 PM",
+    "thursday": "7:00 AM - 5:00 PM",
+    "friday": "7:00 AM - 5:00 PM",
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "demo_call",
+    "confidence": "inferred"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "fire",
+        "power outage",
+        "electrical fire",
+        "carbon monoxide"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: fire",
+        "Caller reports: power outage",
+        "Caller reports: electrical fire",
+        "Caller reports: carbon monoxide"
+      ],
+      "source": "demo_call",
+      "confidence": "assumed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "232b9668",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s go to our dispatch line at 303-555-0147",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "51e46b36",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s are transferred immediately",
+      "transfer_number": null,
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "015f5ee4",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: our dispatch line at 303-555-0147",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "a3ab3246",
+      "condition": "After-hours call",
+      "action": "Route to: s go to our dispatch line at 303-555-0147",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Collect message and confirm follow-up during business hours",
+      "priority": 50,
+      "applies_during": "after_hours",
+      "source": "demo_call",
+      "confidence": "inferred"
+    },
+    {
+      "rule_id": "899b3504",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 303-555-0147",
+      "transfer_number": "303-555-0147",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "demo_call",
+      "confidence": "inferred"
+    }
+  ],
+  "integrations": [
+    {
+      "platform": "Servicetitan",
+      "enabled": true,
+      "create_jobs": true,
+      "constraints": [],
+      "api_details": {},
+      "source": "demo_call",
+      "confidence": "inferred"
+    }
+  ],
+  "transfer_config": null,
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "make sure emergency calls are transferred immediately"
+  ],
+  "services_offered": [
+    "install",
+    "repair",
+    "installation",
+    "service",
+    "upgrade"
+  ],
+  "questions_or_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding"
+  ],
+  "assumptions_made": [],
+  "created_at": "2026-03-04T21:02:53.578803",
+  "updated_at": "2026-03-04T21:02:53.578803",
+  "data_sources": [
+    "demo_call"
+  ]
+}

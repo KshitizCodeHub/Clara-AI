@@ -1,0 +1,168 @@
+{
+  "account_id": "case_2",
+  "company_name": "Pacific Fire Protection",
+  "business_type": "sprinkler_alarm",
+  "industry_description": null,
+  "contacts": [
+    {
+      "name": null,
+      "role": null,
+      "phone": "206-555-0199",
+      "email": null,
+      "is_primary": true,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    },
+    {
+      "name": null,
+      "role": null,
+      "phone": "206-555-0100",
+      "email": null,
+      "is_primary": false,
+      "source": "onboarding_call",
+      "confidence": "inferred"
+    }
+  ],
+  "business_hours": {
+    "timezone": "US/Eastern",
+    "monday": null,
+    "tuesday": null,
+    "wednesday": null,
+    "thursday": null,
+    "friday": null,
+    "saturday": "Closed",
+    "sunday": "Closed",
+    "holidays": [],
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "emergency_definitions": [
+    {
+      "description": "Emergency situations as identified from transcript",
+      "keywords": [
+        "emergency",
+        "leak",
+        "fire",
+        "alarm triggered",
+        "sprinkler leak",
+        "trouble signal",
+        "water flowing"
+      ],
+      "examples": [
+        "Caller reports: emergency",
+        "Caller reports: leak",
+        "Caller reports: fire",
+        "Caller reports: alarm triggered",
+        "Caller reports: sprinkler leak"
+      ],
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "routing_rules": [
+    {
+      "rule_id": "f650d248",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: s should go directly to the phone tree at 206-555-0199",
+      "transfer_number": "206-555-0199",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "4a796dd9",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: back next business day",
+      "transfer_number": null,
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "6be2b18d",
+      "condition": "Emergency call detected",
+      "action": "Transfer to: go directly to the phone tree at 206-555-0199",
+      "transfer_number": "206-555-0199",
+      "fallback_action": "Collect caller info (name, number, address) and assure immediate follow-up",
+      "priority": 100,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "f8f0a546",
+      "condition": "Emergency requiring dispatch",
+      "action": "Transfer to phone tree/on-call: 206-555-0199",
+      "transfer_number": "206-555-0199",
+      "fallback_action": "Apologize and assure caller dispatch will follow up immediately",
+      "priority": 90,
+      "applies_during": "all",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    },
+    {
+      "rule_id": "291ca857",
+      "condition": "After-hours call",
+      "action": "Route to: their info and we'll call back next business day",
+      "transfer_number": null,
+      "fallback_action": "Collect message and confirm follow-up during business hours",
+      "priority": 50,
+      "applies_during": "after_hours",
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "integrations": [
+    {
+      "platform": "Servicetrade",
+      "enabled": true,
+      "create_jobs": false,
+      "constraints": [
+        "never create sprinkler jobs in servicetrade",
+        "servicetrade constraints - confirm?\n\nclient: correct"
+      ],
+      "api_details": {},
+      "source": "onboarding_call",
+      "confidence": "confirmed"
+    }
+  ],
+  "transfer_config": {
+    "transfer_number": "206-555-0100",
+    "timeout_seconds": 30,
+    "max_retries": 2,
+    "fallback_action": "collect_message",
+    "fallback_message": null,
+    "source": "onboarding_call",
+    "confidence": "confirmed"
+  },
+  "after_hours_transfer_config": null,
+  "greeting_style": null,
+  "company_greeting_name": null,
+  "special_instructions": [
+    "important - never create sprinkler jobs in servicetrade",
+    "never create sprinkler jobs in servicetrade",
+    "make sure to ask what type - sprinkler, alarm, extinguisher, or hood",
+    "also kitchen hood suppression system activation"
+  ],
+  "services_offered": [
+    "installation",
+    "service",
+    "new construction",
+    "install",
+    "inspection"
+  ],
+  "questions_or_unknowns": [],
+  "assumptions_made": [
+    "Business hours were assumed from partial information"
+  ],
+  "created_at": "2026-03-04T18:07:31.991816",
+  "updated_at": "2026-03-04T18:07:34.804060",
+  "data_sources": [
+    "demo_call",
+    "onboarding_call"
+  ]
+}

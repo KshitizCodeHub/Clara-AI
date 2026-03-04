@@ -1,0 +1,52 @@
+{
+  "account_id": "case_1",
+  "from_version": "v1",
+  "to_version": "v2",
+  "generated_at": "2026-03-04T21:02:53.842753",
+  "summary": {
+    "total_changes": 3,
+    "fields_added": 0,
+    "fields_modified": 3,
+    "fields_removed": 0,
+    "unknowns_resolved": 0,
+    "new_unknowns": 0
+  },
+  "changes": [
+    {
+      "field_path": "company_name",
+      "old_value": "Ben's Electric Solutions",
+      "new_value": "dispatch",
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": "Updated from onboarding"
+    },
+    {
+      "field_path": "business_hours_summary",
+      "old_value": "Monday: 7:00 AM - 5:00 PM; Tuesday: 7:00 AM - 5:00 PM; Wednesday: 7:00 AM - 5:00 PM; Thursday: 7:00 AM - 5:00 PM; Friday: 7:00 AM - 5:00 PM; Saturday: Closed; Sunday: Closed",
+      "new_value": "Monday: 7:00 AM - 6:00 PM; Tuesday: 7:00 AM - 6:00 PM; Wednesday: 7:00 AM - 6:00 PM; Thursday: 7:00 AM - 6:00 PM; Friday: 7:00 AM - 6:00 PM; Saturday: Closed; Sunday: Closed",
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": "Updated from onboarding"
+    },
+    {
+      "field_path": "special_instructions",
+      "old_value": [
+        "make sure emergency calls are transferred immediately"
+      ],
+      "new_value": [
+        "make sure emergency calls are transferred immediately",
+        "also work saturdays 8 am to 2 pm",
+        "also add exposed wiring and electrical burning smells",
+        "also now use quickbooks for billing"
+      ],
+      "change_type": "modified",
+      "source": "onboarding",
+      "reason": null
+    }
+  ],
+  "resolved_unknowns": [],
+  "new_unknowns": [],
+  "remaining_unknowns": [
+    "No transfer numbers identified - need to confirm during onboarding"
+  ]
+}

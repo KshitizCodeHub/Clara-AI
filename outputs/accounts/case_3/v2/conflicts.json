@@ -1,0 +1,22 @@
+[
+  {
+    "field": "company_name",
+    "source_a": "demo_call",
+    "value_a": "Mike from Summit HVAC",
+    "source_b": "onboarding_call",
+    "value_b": "Summit HVAC Services",
+    "resolution": "Onboarding data takes precedence",
+    "resolved_value": "Summit HVAC Services",
+    "timestamp": "2026-03-04T18:07:35.425359"
+  },
+  {
+    "field": "business_type",
+    "source_a": "demo",
+    "value_a": "hvac",
+    "source_b": "onboarding",
+    "value_b": "facility_maintenance",
+    "resolution": "Onboarding confirmation preferred",
+    "resolved_value": "facility_maintenance",
+    "timestamp": "2026-03-04T18:07:35.425359"
+  }
+]

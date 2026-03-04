@@ -1,0 +1,12 @@
+[
+  {
+    "field": "company_name",
+    "source_a": "demo_call",
+    "value_a": "Ben's Electric Solutions",
+    "source_b": "onboarding_call",
+    "value_b": "dispatch",
+    "resolution": "Onboarding data takes precedence",
+    "resolved_value": "dispatch",
+    "timestamp": "2026-03-04T21:02:53.839474"
+  }
+]

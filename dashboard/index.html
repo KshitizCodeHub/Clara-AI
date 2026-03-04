@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clara AI - Agent Configuration Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #0f1117;
+        color: #e4e4e7;
+        line-height: 1.6;
+      }
+      .header {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        padding: 20px 40px;
+        border-bottom: 2px solid #0ea5e9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .header h1 {
+        font-size: 24px;
+        color: #0ea5e9;
+      }
+      .header .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .stat-card {
+        background: #1a1a2e;
+        border: 1px solid #2d2d44;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+      }
+      .stat-card .value {
+        font-size: 36px;
+        font-weight: bold;
+        color: #0ea5e9;
+      }
+      .stat-card .label {
+        font-size: 13px;
+        color: #a1a1aa;
+        margin-top: 4px;
+      }
+      .section {
+        background: #1a1a2e;
+        border: 1px solid #2d2d44;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+      .section-header {
+        padding: 16px 20px;
+        background: #16213e;
+        border-bottom: 1px solid #2d2d44;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .section-header h2 {
+        font-size: 16px;
+        color: #e4e4e7;
+      }
+      .accounts-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .accounts-table th {
+        text-align: left;
+        padding: 12px 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #a1a1aa;
+        background: #16213e;
+        border-bottom: 1px solid #2d2d44;
+      }
+      .accounts-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #1e1e30;
+        font-size: 14px;
+      }
+      .accounts-table tr:hover {
+        background: #16213e;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .badge-v1 {
+        background: #1e3a5f;
+        color: #60a5fa;
+      }
+      .badge-v2 {
+        background: #1e3f1e;
+        color: #4ade80;
+      }
+      .badge-missing {
+        background: #3f1e1e;
+        color: #f87171;
+      }
+      .badge-type {
+        background: #2d2d44;
+        color: #a1a1aa;
+        padding: 2px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+      }
+      .btn {
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid #2d2d44;
+        background: #1a1a2e;
+        color: #e4e4e7;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+      }
+      .btn:hover {
+        background: #2d2d44;
+      }
+      .btn-primary {
+        background: #0ea5e9;
+        border-color: #0ea5e9;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: #0284c7;
+      }
+      .btn-sm {
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+      .detail-panel {
+        display: none;
+        background: #0f1117;
+        border-top: 1px solid #2d2d44;
+        padding: 20px;
+      }
+      .detail-panel.active {
+        display: block;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .detail-box {
+        background: #1a1a2e;
+        border: 1px solid #2d2d44;
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .detail-box h4 {
+        font-size: 13px;
+        color: #0ea5e9;
+        margin-bottom: 8px;
+      }
+      pre {
+        background: #0f1117;
+        border: 1px solid #2d2d44;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 12px;
+        overflow-x: auto;
+        color: #d4d4d8;
+        line-height: 1.5;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .diff-added {
+        color: #4ade80;
+      }
+      .diff-removed {
+        color: #f87171;
+      }
+      .diff-header {
+        color: #60a5fa;
+      }
+      .actions-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-overlay.active {
+        display: flex;
+      }
+      .modal {
+        background: #1a1a2e;
+        border: 1px solid #2d2d44;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 900px;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 24px;
+      }
+      .modal h3 {
+        margin-bottom: 16px;
+        color: #0ea5e9;
+      }
+      .loading {
+        text-align: center;
+        padding: 40px;
+        color: #a1a1aa;
+      }
+      .spinner {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border: 3px solid #2d2d44;
+        border-top-color: #0ea5e9;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .changelog-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #2d2d44;
+      }
+      .changelog-item:last-child {
+        border-bottom: none;
+      }
+      .changelog-field {
+        color: #60a5fa;
+        font-weight: 600;
+      }
+      .changelog-old {
+        color: #f87171;
+      }
+      .changelog-new {
+        color: #4ade80;
+      }
+      .tab-bar {
+        display: flex;
+        gap: 0;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #2d2d44;
+      }
+      .tab {
+        padding: 8px 16px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #a1a1aa;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      .tab:hover {
+        color: #e4e4e7;
+      }
+      .tab.active {
+        color: #0ea5e9;
+        border-bottom-color: #0ea5e9;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #a1a1aa;
+      }
+      .empty-state h3 {
+        margin-bottom: 8px;
+        color: #e4e4e7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Clara AI - Agent Configuration Dashboard</h1>
+      <div class="status">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="statusText">Connecting...</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Stats Row -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="value" id="totalAccounts">-</div>
+          <div class="label">Total Accounts</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="v1Count">-</div>
+          <div class="label">v1 Configs</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="v2Count">-</div>
+          <div class="label">v2 Configs</div>
+        </div>
+        <div class="stat-card">
+          <div class="value" id="completionRate">-</div>
+          <div class="label">Completion Rate</div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-bar">
+        <button class="btn btn-primary" onclick="runBatch()">
+          Run Batch Processing
+        </button>
+        <button class="btn" onclick="refreshDashboard()">Refresh</button>
+      </div>
+
+      <!-- Accounts List -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Processed Accounts</h2>
+          <span
+            id="accountCountLabel"
+            style="color: #a1a1aa; font-size: 13px"
+          ></span>
+        </div>
+        <div id="accountsContainer">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px">Loading accounts...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Diff Modal -->
+    <div class="modal-overlay" id="diffModal">
+      <div class="modal">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h3 id="diffTitle">Version Diff</h3>
+          <button class="btn btn-sm" onclick="closeDiffModal()">Close</button>
+        </div>
+        <div class="tab-bar">
+          <div class="tab active" onclick="switchTab(event, 'changelog')">
+            Changelog
+          </div>
+          <div class="tab" onclick="switchTab(event, 'memo')">Account Memo</div>
+          <div class="tab" onclick="switchTab(event, 'retell')">
+            Retell Spec
+          </div>
+          <div class="tab" onclick="switchTab(event, 'prompt')">
+            System Prompt
+          </div>
+          <div class="tab" onclick="switchTab(event, 'guide')">
+            Import Guide
+          </div>
+        </div>
+        <div id="changelog" class="tab-content active"></div>
+        <div id="memo" class="tab-content"></div>
+        <div id="retell" class="tab-content"></div>
+        <div id="prompt" class="tab-content"></div>
+        <div id="guide" class="tab-content"></div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE =
+        window.location.port === "5500" || window.location.port === ""
+          ? "http://localhost:8000"
+          : "";
+
+      let allAccounts = [];
+
+      async function checkHealth() {
+        try {
+          const resp = await fetch(`${API_BASE}/health`);
+          const data = await resp.json();
+          document.getElementById("statusDot").style.background = "#22c55e";
+          document.getElementById("statusText").textContent =
+            `Backend: ${data.status}`;
+          return true;
+        } catch (e) {
+          document.getElementById("statusDot").style.background = "#f87171";
+          document.getElementById("statusText").textContent =
+            "Backend: Offline";
+          return false;
+        }
+      }
+
+      async function loadDashboard() {
+        try {
+          const resp = await fetch(`${API_BASE}/api/dashboard`);
+          const data = await resp.json();
+
+          document.getElementById("totalAccounts").textContent =
+            data.total_accounts;
+          document.getElementById("v1Count").textContent =
+            data.accounts_with_v1;
+          document.getElementById("v2Count").textContent =
+            data.accounts_with_v2;
+
+          const rate =
+            data.total_accounts > 0
+              ? Math.round((data.accounts_with_v2 / data.total_accounts) * 100)
+              : 0;
+          document.getElementById("completionRate").textContent = rate + "%";
+
+          allAccounts = data.accounts || [];
+          renderAccounts(allAccounts);
+        } catch (e) {
+          document.getElementById("accountsContainer").innerHTML = `
+                    <div class="empty-state">
+                        <h3>Cannot Load Data</h3>
+                        <p>Make sure the backend is running at ${API_BASE}</p>
+                        <p style="margin-top:10px;font-size:12px;">Run: <code>uvicorn backend.app:app --reload</code></p>
+                    </div>`;
+        }
+      }
+
+      function renderAccounts(accounts) {
+        if (accounts.length === 0) {
+          document.getElementById("accountsContainer").innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Accounts Yet</h3>
+                        <p>Click "Run Batch Processing" to process sample cases</p>
+                    </div>`;
+          return;
+        }
+
+        document.getElementById("accountCountLabel").textContent =
+          `${accounts.length} accounts`;
+
+        let html = `<table class="accounts-table">
+                <thead><tr>
+                    <th>Company</th>
+                    <th>Account ID</th>
+                    <th>Type</th>
+                    <th>Versions</th>
+                    <th>Emergency KW</th>
+                    <th>Missing</th>
+                    <th>Actions</th>
+                </tr></thead><tbody>`;
+
+        for (const acc of accounts) {
+          const versions = [];
+          if (acc.has_v1)
+            versions.push('<span class="badge badge-v1">v1</span>');
+          if (acc.has_v2)
+            versions.push('<span class="badge badge-v2">v2</span>');
+          if (!acc.has_v1)
+            versions.push('<span class="badge badge-missing">no config</span>');
+
+          html += `<tr>
+                    <td><strong>${acc.company_name || "Unknown"}</strong></td>
+                    <td style="font-family:monospace;font-size:12px;color:#a1a1aa;">${acc.account_id}</td>
+                    <td><span class="badge-type">${acc.business_type || "-"}</span></td>
+                    <td>${versions.join(" ")}</td>
+                    <td>${acc.emergency_keywords || "-"}</td>
+                    <td>${acc.missing_fields || 0}</td>
+                    <td>
+                        <button class="btn btn-sm" onclick="viewAccount('${acc.account_id}')">View</button>
+                        ${acc.has_v2 ? `<button class="btn btn-sm" onclick="viewDiff('${acc.account_id}')">Diff</button>` : ""}
+                    </td>
+                </tr>`;
+        }
+
+        html += "</tbody></table>";
+        document.getElementById("accountsContainer").innerHTML = html;
+      }
+
+      async function viewAccount(accountId) {
+        try {
+          const [configResp, retellResp] = await Promise.all([
+            fetch(`${API_BASE}/api/accounts/${accountId}/config`),
+            fetch(`${API_BASE}/api/accounts/${accountId}/retell-spec`),
+          ]);
+
+          const config = await configResp.json();
+          const retell = await retellResp.json();
+
+          document.getElementById("diffTitle").textContent =
+            `${accountId} - Configuration`;
+
+          document.getElementById("memo").innerHTML =
+            `<pre>${JSON.stringify(config, null, 2)}</pre>`;
+          document.getElementById("retell").innerHTML =
+            `<pre>${JSON.stringify(retell, null, 2)}</pre>`;
+          document.getElementById("prompt").innerHTML =
+            `<pre>${retell.agent_prompt || config.system_prompt || "No prompt available"}</pre>`;
+
+          // Load changelog if v2
+          try {
+            const clResp = await fetch(
+              `${API_BASE}/api/accounts/${accountId}/changelog`,
+            );
+            const changelog = await clResp.json();
+            renderChangelog(changelog);
+          } catch {
+            document.getElementById("changelog").innerHTML =
+              '<p style="color:#a1a1aa;">No changelog (v1 only)</p>';
+          }
+
+          // Load import guide
+          try {
+            const guideResp = await fetch(
+              `${API_BASE}/api/accounts/${accountId}/retell-import-guide`,
+            );
+            const guide = await guideResp.json();
+            document.getElementById("guide").innerHTML =
+              `<pre>${JSON.stringify(guide, null, 2)}</pre>`;
+          } catch {
+            document.getElementById("guide").innerHTML =
+              '<p style="color:#a1a1aa;">No import guide available</p>';
+          }
+
+          openDiffModal();
+        } catch (e) {
+          alert("Error loading account: " + e.message);
+        }
+      }
+
+      async function viewDiff(accountId) {
+        try {
+          const diffResp = await fetch(
+            `${API_BASE}/api/accounts/${accountId}/diff`,
+          );
+          const diff = await diffResp.json();
+
+          document.getElementById("diffTitle").textContent =
+            `${accountId} - v1 → v2 Diff`;
+
+          // Changelog tab
+          renderChangelog(diff.changelog || diff);
+
+          // Memo
+          document.getElementById("memo").innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-box"><h4>v1</h4><pre>${JSON.stringify(diff.v1_memo || {}, null, 2)}</pre></div>
+                        <div class="detail-box"><h4>v2</h4><pre>${JSON.stringify(diff.v2_memo || {}, null, 2)}</pre></div>
+                    </div>`;
+
+          // Retell spec
+          document.getElementById("retell").innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-box"><h4>v1 Spec</h4><pre>${JSON.stringify(diff.v1_retell || {}, null, 2)}</pre></div>
+                        <div class="detail-box"><h4>v2 Spec</h4><pre>${JSON.stringify(diff.v2_retell || {}, null, 2)}</pre></div>
+                    </div>`;
+
+          // Prompts
+          document.getElementById("prompt").innerHTML = `
+                    <div class="detail-grid">
+                        <div class="detail-box"><h4>v1 Prompt</h4><pre>${diff.v1_prompt || "N/A"}</pre></div>
+                        <div class="detail-box"><h4>v2 Prompt</h4><pre>${diff.v2_prompt || "N/A"}</pre></div>
+                    </div>`;
+
+          // Guide
+          document.getElementById("guide").innerHTML =
+            '<p style="color:#a1a1aa;">View from individual account</p>';
+
+          openDiffModal();
+        } catch (e) {
+          alert("Error loading diff: " + e.message);
+        }
+      }
+
+      function renderChangelog(changelog) {
+        if (!changelog || (!changelog.changes && !Array.isArray(changelog))) {
+          document.getElementById("changelog").innerHTML =
+            '<p style="color:#a1a1aa;">No changes recorded</p>';
+          return;
+        }
+
+        const changes = changelog.changes || changelog;
+        if (!Array.isArray(changes) || changes.length === 0) {
+          document.getElementById("changelog").innerHTML =
+            '<p style="color:#a1a1aa;">No changes between v1 and v2</p>';
+          return;
+        }
+
+        let html = `<div style="margin-bottom:12px;"><strong>${changes.length}</strong> fields changed</div>`;
+        for (const c of changes) {
+          html += `<div class="changelog-item">
+                    <span class="changelog-field">${c.field || c.field_name || "unknown"}</span>
+                    <span style="color:#a1a1aa;margin:0 8px;">→</span>
+                    <span class="changelog-old" style="text-decoration:line-through;">${truncate(c.old_value || c.from || "-")}</span>
+                    <span style="color:#a1a1aa;margin:0 4px;">→</span>
+                    <span class="changelog-new">${truncate(c.new_value || c.to || "-")}</span>
+                    <span style="color:#a1a1aa;font-size:11px;margin-left:8px;">(${c.source || c.reason || ""})</span>
+                </div>`;
+        }
+        document.getElementById("changelog").innerHTML = html;
+      }
+
+      function truncate(val, max = 80) {
+        const s = typeof val === "string" ? val : JSON.stringify(val);
+        return s.length > max ? s.substring(0, max) + "..." : s;
+      }
+
+      function openDiffModal() {
+        document.getElementById("diffModal").classList.add("active");
+      }
+
+      function closeDiffModal() {
+        document.getElementById("diffModal").classList.remove("active");
+      }
+
+      function switchTab(event, tabId) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        event.target.classList.add("active");
+        document.getElementById(tabId).classList.add("active");
+      }
+
+      async function runBatch() {
+        if (
+          !confirm(
+            "Run batch processing on all 5 sample cases?\nThis will process 5 demo + 5 onboarding calls.",
+          )
+        )
+          return;
+
+        const btn = event.target;
+        btn.disabled = true;
+        btn.textContent = "Processing...";
+
+        try {
+          const resp = await fetch(`${API_BASE}/api/pipeline/batch`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({}),
+          });
+
+          const result = await resp.json();
+
+          if (result.status === "completed") {
+            alert(
+              `Batch complete!\n${result.successful}/${result.total_files} successful\nDuration: ${result.duration_seconds}s`,
+            );
+          } else {
+            alert(
+              `Batch had issues: ${JSON.stringify(result.errors || result, null, 2)}`,
+            );
+          }
+
+          await loadDashboard();
+        } catch (e) {
+          alert("Batch error: " + e.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Run Batch Processing";
+        }
+      }
+
+      async function refreshDashboard() {
+        await checkHealth();
+        await loadDashboard();
+      }
+
+      // Init
+      (async function init() {
+        const healthy = await checkHealth();
+        if (healthy) {
+          await loadDashboard();
+        }
+        // Auto-refresh every 30s
+        setInterval(refreshDashboard, 30000);
+      })();
+
+      // Close modal on escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDiffModal();
+      });
+      document.getElementById("diffModal").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("diffModal")) closeDiffModal();
+      });
+    </script>
+  </body>
+</html>
