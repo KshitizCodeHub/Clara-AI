@@ -312,21 +312,3 @@ python -m pytest tests/test_pipeline.py::TestTranscriptParser -v
 pip install pytest-cov
 python -m pytest tests/ -v --cov=backend --cov-report=term-missing
 ```
-
-## Evaluation Rubric Mapping
-
-| Criteria             | Points | Implementation                                                |
-| -------------------- | ------ | ------------------------------------------------------------- |
-| Account memo JSON    | 15     | `outputs/accounts/<id>/v1/account_memo.json`                  |
-| Retell Agent JSON    | 15     | `outputs/accounts/<id>/v1/retell_agent_spec.json`             |
-| Prompt quality       | 15     | `outputs/accounts/<id>/v1/system_prompt.txt` with 7-step flow |
-| v2 + changelog       | 15     | `outputs/accounts/<id>/v2/` + `changelog.json`                |
-| End-to-end run       | 10     | `python scripts/run_batch.py` processes all 5                 |
-| n8n integration      | 10     | 3 workflows in `workflows/`                                   |
-| README documentation | 10     | This file                                                     |
-| Edge cases           | 5      | Missing data → `questions_or_unknowns`, constraint rules      |
-| Dashboard (bonus)    | 5      | `dashboard/index.html`                                        |
-
----
-
-Built for the Clara AI Technical Associate assessment. Zero external API costs.
