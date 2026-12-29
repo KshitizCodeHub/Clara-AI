@@ -5,11 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Clara AI - Agent Configuration Dashboard</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 14px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 10000;
+        max-width: 360px;
       }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast-info { background: #3b82f6; }
+      .toast-success { background: #22c55e; }
+      .toast-error { background: #ef4444; }
+      .toast-warning { background: #f59e0b; }
       body {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
         background: #0f1117;
@@ -427,7 +444,17 @@
         return div.innerHTML;
       }
 
-      let allAccounts = [];
+      function showToast(message, type = "info") {
+        const toast = document.createElement("div");
+        toast.className = "toast toast-" + type;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.classList.add("show"), 10);
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      }
 
       async function checkHealth() {
         try {
@@ -573,7 +600,7 @@
 
           openDiffModal();
         } catch (e) {
-          alert("Error loading account: " + e.message);
+          showToast("Error loading account: " + e.message, "error");
         }
       }
 
@@ -617,7 +644,7 @@
 
           openDiffModal();
         } catch (e) {
-          alert("Error loading diff: " + e.message);
+          showToast("Error loading diff: " + e.message, "error");
         }
       }
 
@@ -710,7 +737,7 @@
 
           await loadDashboard();
         } catch (e) {
-          alert("Batch error: " + e.message);
+          showToast("Batch error: " + e.message, "error");
         } finally {
           btn.disabled = false;
           btn.textContent = "Run Batch Processing";
