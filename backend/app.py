@@ -433,7 +433,7 @@ async def dashboard():
             v1_config = storage.load_agent_config(acct["account_id"], "v1")
             if v1_config:
                 acct_summary["company_name"] = v1_config.company_name
-                acct_summary["business_type"] = v1_config.business_type.value if v1_config.business_type else "-"
+                acct_summary["business_type"] = v1_config.industry or "-"
                 acct_summary["v1_unknowns"] = len(v1_config.questions_or_unknowns)
                 acct_summary["emergency_keywords"] = len(v1_config.emergency_keywords or [])
                 acct_summary["missing_fields"] = len(v1_config.missing_fields or [])
@@ -445,7 +445,7 @@ async def dashboard():
                 if "company_name" not in acct_summary:
                     acct_summary["company_name"] = v2_config.company_name
                 if "business_type" not in acct_summary:
-                    acct_summary["business_type"] = v2_config.business_type.value if v2_config.business_type else "-"
+                    acct_summary["business_type"] = v2_config.industry or "-"
                 acct_summary["v2_unknowns"] = len(v2_config.questions_or_unknowns)
                 if "emergency_keywords" not in acct_summary:
                     acct_summary["emergency_keywords"] = len(v2_config.emergency_keywords or [])
