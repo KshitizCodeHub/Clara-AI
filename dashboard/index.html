@@ -420,6 +420,13 @@
           ? "http://localhost:8000"
           : "";
 
+      function escapeHtml(text) {
+        if (text == null) return "";
+        const div = document.createElement("div");
+        div.textContent = String(text);
+        return div.innerHTML;
+      }
+
       let allAccounts = [];
 
       async function checkHealth() {
@@ -502,15 +509,15 @@
             versions.push('<span class="badge badge-missing">no config</span>');
 
           html += `<tr>
-                    <td><strong>${acc.company_name || "Unknown"}</strong></td>
-                    <td style="font-family:monospace;font-size:12px;color:#a1a1aa;">${acc.account_id}</td>
-                    <td><span class="badge-type">${acc.business_type || "-"}</span></td>
+                    <td><strong>${escapeHtml(acc.company_name || "Unknown")}</strong></td>
+                    <td style="font-family:monospace;font-size:12px;color:#a1a1aa;">${escapeHtml(acc.account_id)}</td>
+                    <td><span class="badge-type">${escapeHtml(acc.business_type || "-")}</span></td>
                     <td>${versions.join(" ")}</td>
-                    <td>${acc.emergency_keywords || "-"}</td>
-                    <td>${acc.missing_fields || 0}</td>
+                    <td>${escapeHtml(acc.emergency_keywords || "-")}</td>
+                    <td>${escapeHtml(acc.missing_fields || 0)}</td>
                     <td>
-                        <button class="btn btn-sm" onclick="viewAccount('${acc.account_id}')">View</button>
-                        ${acc.has_v2 ? `<button class="btn btn-sm" onclick="viewDiff('${acc.account_id}')">Diff</button>` : ""}
+                        <button class="btn btn-sm" onclick="viewAccount('${escapeHtml(acc.account_id)}')">View</button>
+                        ${acc.has_v2 ? `<button class="btn btn-sm" onclick="viewDiff('${escapeHtml(acc.account_id)}')">Diff</button>` : ""}
                     </td>
                 </tr>`;
         }
@@ -536,8 +543,8 @@
             `<pre>${JSON.stringify(config, null, 2)}</pre>`;
           document.getElementById("retell").innerHTML =
             `<pre>${JSON.stringify(retell, null, 2)}</pre>`;
-          document.getElementById("prompt").innerHTML =
-            `<pre>${retell.agent_prompt || config.system_prompt || "No prompt available"}</pre>`;
+          const promptEl = document.getElementById("prompt");
+          promptEl.innerHTML = `<pre>${escapeHtml(retell.agent_prompt || config.system_prompt || "No prompt available")}</pre>`;
 
           // Load changelog if v2
           try {
@@ -600,8 +607,8 @@
           // Prompts
           document.getElementById("prompt").innerHTML = `
                     <div class="detail-grid">
-                        <div class="detail-box"><h4>v1 Prompt</h4><pre>${diff.v1_prompt || "N/A"}</pre></div>
-                        <div class="detail-box"><h4>v2 Prompt</h4><pre>${diff.v2_prompt || "N/A"}</pre></div>
+                        <div class="detail-box"><h4>v1 Prompt</h4><pre>${escapeHtml(diff.v1_prompt || "N/A")}</pre></div>
+                        <div class="detail-box"><h4>v2 Prompt</h4><pre>${escapeHtml(diff.v2_prompt || "N/A")}</pre></div>
                     </div>`;
 
           // Guide
@@ -630,13 +637,17 @@
 
         let html = `<div style="margin-bottom:12px;"><strong>${changes.length}</strong> fields changed</div>`;
         for (const c of changes) {
+          const field = escapeHtml(c.field || c.field_name || "unknown");
+          const oldVal = escapeHtml(truncate(c.old_value || c.from || "-"));
+          const newVal = escapeHtml(truncate(c.new_value || c.to || "-"));
+          const source = escapeHtml(c.source || c.reason || "");
           html += `<div class="changelog-item">
-                    <span class="changelog-field">${c.field || c.field_name || "unknown"}</span>
+                    <span class="changelog-field">${field}</span>
                     <span style="color:#a1a1aa;margin:0 8px;">→</span>
-                    <span class="changelog-old" style="text-decoration:line-through;">${truncate(c.old_value || c.from || "-")}</span>
+                    <span class="changelog-old" style="text-decoration:line-through;">${oldVal}</span>
                     <span style="color:#a1a1aa;margin:0 4px;">→</span>
-                    <span class="changelog-new">${truncate(c.new_value || c.to || "-")}</span>
-                    <span style="color:#a1a1aa;font-size:11px;margin-left:8px;">(${c.source || c.reason || ""})</span>
+                    <span class="changelog-new">${newVal}</span>
+                    <span style="color:#a1a1aa;font-size:11px;margin-left:8px;">(${source})</span>
                 </div>`;
         }
         document.getElementById("changelog").innerHTML = html;

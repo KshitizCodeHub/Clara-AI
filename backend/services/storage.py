@@ -129,6 +129,14 @@ class StorageService:
                 return json.load(f)
         return None
 
+    def load_system_prompt(self, account_id: str, version: str) -> Optional[str]:
+        """Load system prompt from storage."""
+        path = self.accounts_path / account_id / version / "system_prompt.txt"
+        if path.exists():
+            with open(path, 'r', encoding='utf-8') as f:
+                return f.read()
+        return None
+
     def list_accounts(self) -> List[Dict[str, Any]]:
         """List all stored accounts."""
         accounts = []

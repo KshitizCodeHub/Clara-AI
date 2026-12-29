@@ -6,6 +6,7 @@ Called by n8n workflows or directly via HTTP.
 
 import os
 import json
+import html
 import uuid
 from typing import Optional, List, Dict, Any
 from datetime import datetime
@@ -271,10 +272,25 @@ async def get_diff(account_id: str):
     if not v2_config:
         raise HTTPException(status_code=404, detail="v2 config not found - run onboarding pipeline first")
 
+    # Load related artifacts
+    v1_memo = storage.load_account_memo(account_id, "v1") or {}
+    v2_memo = storage.load_account_memo(account_id, "v2") or {}
+    v1_retell = storage.load_retell_spec(account_id, "v1") or {}
+    v2_retell = storage.load_retell_spec(account_id, "v2") or {}
+    v1_prompt = storage.load_system_prompt(account_id, "v1") or ""
+    v2_prompt = storage.load_system_prompt(account_id, "v2") or ""
+
     # Build a side-by-side diff
     diff = {
         "account_id": account_id,
         "fields": {},
+        "changelog": {"changes": []},
+        "v1_memo": v1_memo if isinstance(v1_memo, dict) else {},
+        "v2_memo": v2_memo if isinstance(v2_memo, dict) else {},
+        "v1_retell": v1_retell if isinstance(v1_retell, dict) else {},
+        "v2_retell": v2_retell if isinstance(v2_retell, dict) else {},
+        "v1_prompt": v1_prompt if isinstance(v1_prompt, str) else "",
+        "v2_prompt": v2_prompt if isinstance(v2_prompt, str) else "",
     }
 
     v1_dict = json.loads(v1_config.model_dump_json())
@@ -297,6 +313,12 @@ async def get_diff(account_id: str):
                 "v2": v2_val,
                 "changed": True,
             }
+            diff["changelog"]["changes"].append({
+                "field": field,
+                "old_value": v1_val,
+                "new_value": v2_val,
+                "source": "config comparison",
+            })
         else:
             diff["fields"][field] = {
                 "value": v1_val,
@@ -411,13 +433,24 @@ async def dashboard():
             v1_config = storage.load_agent_config(acct["account_id"], "v1")
             if v1_config:
                 acct_summary["company_name"] = v1_config.company_name
+                acct_summary["business_type"] = v1_config.business_type.value if v1_config.business_type else "-"
                 acct_summary["v1_unknowns"] = len(v1_config.questions_or_unknowns)
+                acct_summary["emergency_keywords"] = len(v1_config.emergency_keywords or [])
+                acct_summary["missing_fields"] = len(v1_config.missing_fields or [])
 
         if "v2" in acct["versions"]:
             summary["accounts_with_v2"] += 1
             v2_config = storage.load_agent_config(acct["account_id"], "v2")
             if v2_config:
+                if "company_name" not in acct_summary:
+                    acct_summary["company_name"] = v2_config.company_name
+                if "business_type" not in acct_summary:
+                    acct_summary["business_type"] = v2_config.business_type.value if v2_config.business_type else "-"
                 acct_summary["v2_unknowns"] = len(v2_config.questions_or_unknowns)
+                if "emergency_keywords" not in acct_summary:
+                    acct_summary["emergency_keywords"] = len(v2_config.emergency_keywords or [])
+                if "missing_fields" not in acct_summary:
+                    acct_summary["missing_fields"] = len(v2_config.missing_fields or [])
 
         summary["accounts"].append(acct_summary)
 
